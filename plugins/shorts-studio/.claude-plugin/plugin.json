@@ -1,6 +1,6 @@
 {
   "name": "shorts-studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "YouTube Shorts 共同制作プラグイン。Google Drive 共有フォルダを共通知識DBにして、報告(/report)・分析(/analytics)・傾向(/trend)・企画(/idea)・統一性チェック(/check)・週報(/weekly)・同期(/sync)をチーム全員の Claude で共有する。",
   "author": {
     "name": "Shorts Studio Team"

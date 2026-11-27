@@ -1,6 +1,6 @@
 ---
 name: studio-rules
-description: Shorts Studio の共通ルール。Google Drive 共有DBのフォルダ構成・ファイル命名・書き込み規約、事実と仮説の区別ルール、共通制作方針を勝手に書き換えないための変更手続きを定める。Shorts Studio のどのコマンド（/report /analytics /trend /idea /check /weekly /sync /policy /studio-setup）を実行するときも最初に必ず読み込む。
+description: Shorts Studio の共通ルール。Google Drive 共有DBのフォルダ構成・ファイル命名・書き込み規約、事実と仮説の区別ルール、共通制作方針を勝手に書き換えないための変更手続きを定める。Shorts Studio のどのコマンド（/report /recipe /analytics /trend /idea /check /weekly /sync /policy /studio-setup）を実行するときも最初に必ず読み込む。
 ---
 
 # Shorts Studio 共通ルール
@@ -52,6 +52,7 @@ description: Shorts Studio の共通ルール。Google Drive 共有DBのフォ�
 3. すべてのドキュメントの先頭に `references/drive-structure.md` のヘッダーを付ける。
 4. 書き込んだら、保存先パス（フォルダ名／ファイル名）とリンク（取得できれば）をユーザーに伝える。
 5. 個人情報（視聴者の実名、コメント投稿者のアカウント名、メールアドレスなど）は共有DBに書かない。
+6. **秘密情報を共有DBに上げない。** API キー・トークン・パスワード・`.env`・認証情報 JSON（`client_secret*.json` など）。素材やスクリプトを上げる前に中身を確認し、含まれていれば伏せ字にした写しを上げる。
 
 ## 4. 事実と仮説の区別（最重要）
 

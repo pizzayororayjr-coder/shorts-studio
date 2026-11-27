@@ -24,7 +24,11 @@ ShortsStudio_共有DB/
 ├── 05_チェック/               /check の保存先
 ├── 06_週報/                   /weekly の保存先
 ├── 07_方針変更提案/            分析系コマンドが作る提案。採否は /policy
-└── 08_同期スナップショット/     /sync が作る「最新の要約」（任意）
+├── 08_同期スナップショット/     /sync が作る「最新の要約」（任意）
+└── 09_制作データ/              /recipe の保存先（動画ごとのフォルダ）
+    └── <公開日YYYYMMDD>_<短いタイトル>/
+        ├── レシピ_…            作り方・ツール設定・プロンプト・台本
+        └── 素材/               スクリプト・プロンプト・画像・音声・動画など
 ```
 
 ## ファイル名
@@ -37,6 +41,7 @@ ShortsStudio_共有DB/
 - `傾向_20261127_tanaka_全体`（作成者が誰でも、集計は全員分）
 - `週報_2026W48_suzuki`
 - `提案_20261127_tanaka_冒頭1秒に結論`
+- `レシピ_20261125_aoki_MarbleRun`（`09_制作データ/20261125_MarbleRun/` の中）
 
 日付は `config.json` の timezone 基準。
 
@@ -44,7 +49,7 @@ ShortsStudio_共有DB/
 
 ```
 ---
-ss_type: report | analytics | trend | idea | check | weekly | proposal | policy | sync
+ss_type: report | analytics | trend | idea | check | weekly | proposal | policy | sync | recipe
 ss_version: 1
 author: <member_id>
 author_name: <member_name>

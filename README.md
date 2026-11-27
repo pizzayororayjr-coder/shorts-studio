@@ -9,6 +9,7 @@
 | `/studio-setup` | 初期設定（個人設定・共有フォルダ確認／初回作成） | 初回のみフォルダ作成 |
 | `/sync` | 最新の制作方針・分析結果・提案状況を取得 | なし（読み取りのみ） |
 | `/report` | 動画の実績と制作内容を報告・保存 | `01_動画報告/<自分>/` |
+| `/recipe` | 作り方・使ったツールと設定（プロンプト等）・素材ファイル・台本を残す | `09_制作データ/<動画>/` |
 | `/analytics` | 自分のアナリティクスを分析 | `02_アナリティクス/<自分>/` |
 | `/trend` | 全メンバーの動画の成功傾向を分析 | `03_傾向分析/` |
 | `/idea` | 方針に沿った企画を提案 | `04_企画/` |
@@ -65,7 +66,7 @@ GitHub を使わない場合は、このフォルダ（`shorts-studio/`）を ZI
 
 1. **チームの最初の 1 人**（editor）: `/studio-setup ShortsStudio_共有DB` → 共有DBと 5 つの方針ファイル（チャンネル方針・ターゲット層・動画構成・字幕ルール・演出ルール）を作成 → Drive でフォルダをメンバーに共有
 2. **他のメンバー**: `/studio-setup ShortsStudio_共有DB` → 既存フォルダを確認して個人設定を保存
-3. 全員: 作業前に `/sync`、動画公開後に `/report`、台本ができたら `/check`
+3. 全員: 作業前に `/sync`、台本ができたら `/check`、動画を作ったら `/recipe`（作り方・プロンプト・素材）、公開後に `/report`
 4. 週に 1 回、担当者が `/weekly`、月に 1〜2 回 `/trend`
 
 ## YouTube アナリティクスの自動取得（チャンネル管理者のみ）
@@ -122,7 +123,7 @@ shorts-studio/
 ├── README.md
 └── plugins/shorts-studio/
     ├── .claude-plugin/plugin.json
-    ├── commands/   studio-setup, sync, report, analytics, trend, idea, check, weekly, policy
+    ├── commands/   studio-setup, sync, report, recipe, analytics, trend, idea, check, weekly, policy
     ├── scripts/    yt_analytics.py（YouTube API から取得）
     └── skills/studio-rules/
         ├── SKILL.md
