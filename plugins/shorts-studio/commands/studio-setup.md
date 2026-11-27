@@ -20,6 +20,7 @@ argument-hint: "[共有フォルダ名 または Drive フォルダURL]"
 2. **個人設定の聞き取り**（既存の `~/.claude/shorts-studio/config.json` があれば読み込んで差分だけ聞く）
    - 表示名、半角ID（`member_id`）、チャンネル名、共有フォルダ名（引数があればそれ）、役割（`member` / `editor`。方針を承認・更新できる人だけ editor）
    - timezone は既定 `Asia/Tokyo`
+   - Discord のお知らせ（任意）: チームの Discord サーバーに Webhook があれば、URL をチャットに貼らずに自分で `config.json` の `discord.webhooks.default`（種類別にするなら `report` / `idea` / `analysis` / `policy`）へ書くよう案内する。設定後は `python <プラグインのパス>/scripts/discord_notify.py --test` で届くか確認できる。
 
 3. **共有フォルダの確認**
    - Drive で共有フォルダを検索し、`00_方針/` が存在するか確認する。

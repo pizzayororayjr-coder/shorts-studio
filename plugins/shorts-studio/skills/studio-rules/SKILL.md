@@ -31,9 +31,16 @@ description: Shorts Studio の共通ルール。Google Drive 共有DBのフォ�
   "drive_root_folder_name": "ShortsStudio_共有DB",
   "drive_root_folder_id": "Google Drive のフォルダID（分かれば）",
   "timezone": "Asia/Tokyo",
-  "role": "member または editor"
+  "role": "member または editor",
+  "discord": {
+    "enabled": true,
+    "webhooks": { "default": "Discord の Webhook URL（任意）" }
+  }
 }
 ```
+
+- `discord` は任意。設定すると、共有DBにファイルを作ったときにプラグインのフックが Discord にお知らせ（作成者・ファイル名・リンクだけ）を投稿する。Claude 自身が Discord に投稿する必要はない。
+- Webhook URL は秘密情報として扱い、共有DB・GitHub・報告本文に書かない。
 
 ファイルが無い場合は処理を止め、「先に `/shorts-studio:studio-setup` を実行してください」と案内する。
 

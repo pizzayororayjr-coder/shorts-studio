@@ -107,6 +107,38 @@ python <プラグインのフォルダ>/scripts/yt_analytics.py fetch --days 7
 - 直近 2〜3 日分は YouTube 側で集計が確定しておらず、後から数値が増えることがあります
 - Shorts の判定は尺 180 秒以下。長尺動画も含めるときは `--all-videos`
 
+## Discord へのお知らせ（任意）
+
+共有DBにファイルが保存されると、チームの Discord に「誰が・何を保存したか」とリンクが自動で投稿されます。本文は投稿されないので、中身は Drive で確認します。
+
+| ファイル名の先頭 | 種類（`webhooks` のキー） | おすすめチャンネル |
+|---|---|---|
+| `報告_` `分析_` `レシピ_` | `report` | `#報告` |
+| `企画_` `チェック_` | `idea` | `#企画` |
+| `傾向_` `週報_` | `analysis` | `#分析・週報` |
+| `提案_`、方針の更新（`_履歴` への旧版保存） | `policy` | `#方針` |
+
+### 設定（各メンバー）
+
+1. Discord の各チャンネル → ⚙️ チャンネルの編集 → 連携サービス → ウェブフック → 新しいウェブフック → **ウェブフック URL をコピー**（`https://discord.com/api/webhooks/...` の形。チャンネルのリンクではない）
+2. `~/.claude/shorts-studio/config.json` に追記（チャンネルを分けないなら `default` だけで可）:
+
+   ```json
+   "discord": {
+     "enabled": true,
+     "webhooks": {
+       "default": "https://discord.com/api/webhooks/...",
+       "report": "...", "idea": "...", "analysis": "...", "policy": "..."
+     }
+   }
+   ```
+
+3. 確認: `python <プラグインのフォルダ>/scripts/discord_notify.py --test`
+
+- Webhook URL を知っている人は誰でもそのチャンネルに投稿できます。共有DB・GitHub・チャットには貼らず、各自の `config.json` にだけ置いてください。
+- 一時的に止めるときは `"enabled": false`。
+- Python（`python` または `python3`）が必要です。
+
 ## 個人設定
 
 `~/.claude/shorts-studio/config.json`（Windows: `%USERPROFILE%\.claude\shorts-studio\config.json`）に保存されます。共有DBには書き込まれません。`/sync` のキャッシュは同じフォルダの `cache/` に置かれます。
@@ -124,7 +156,8 @@ shorts-studio/
 └── plugins/shorts-studio/
     ├── .claude-plugin/plugin.json
     ├── commands/   studio-setup, sync, report, recipe, analytics, trend, idea, check, weekly, policy
-    ├── scripts/    yt_analytics.py（YouTube API から取得）
+    ├── hooks/      hooks.json（保存時に Discord へお知らせ）
+    ├── scripts/    yt_analytics.py（YouTube API から取得）, discord_notify.py（Discord 投稿）
     └── skills/studio-rules/
         ├── SKILL.md
         └── references/  drive-structure.md, evidence-rules.md, templates.md

@@ -1,0 +1,17 @@
+{
+  "description": "共有DBにファイルを保存したら Discord にお知らせを投稿する（config.json の discord 設定がある人だけ）",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*__create_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/scripts/discord_notify.py\" 2>/dev/null || python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/discord_notify.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
