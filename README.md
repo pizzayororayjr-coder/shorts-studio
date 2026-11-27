@@ -68,6 +68,44 @@ GitHub を使わない場合は、このフォルダ（`shorts-studio/`）を ZI
 3. 全員: 作業前に `/sync`、動画公開後に `/report`、台本ができたら `/check`
 4. 週に 1 回、担当者が `/weekly`、月に 1〜2 回 `/trend`
 
+## YouTube アナリティクスの自動取得（チャンネル管理者のみ）
+
+チャンネルの管理者が 1 回設定すれば、`/analytics` が YouTube API から動画別の数値を自動で取得し、共有DBの `02_アナリティクス/_自動取得/` に保存します。他のメンバーは設定不要で、そのファイルを読んで分析します。
+
+### 1. Google Cloud の準備（初回のみ・15〜30 分）
+
+1. https://console.cloud.google.com/ にチャンネル管理者の Google アカウントでログインし、新しいプロジェクトを作る（名前は例: `shorts-studio`）。
+2. 「API とサービス → ライブラリ」で **YouTube Data API v3** と **YouTube Analytics API** の 2 つを有効にする。
+3. 「API とサービス → OAuth 同意画面」（Google Auth Platform）を設定する。
+   - ユーザーの種類: 外部
+   - アプリ名・サポートメール: 任意
+   - 対象ユーザー（テストユーザー）に自分の Google アカウントを追加
+   - 公開ステータスが「テスト」のままだと **7 日ごとに再認証が必要** になる。自分だけで使うなら「本番環境に公開」にしておくと楽（Google の審査は不要。認証時に「確認されていないアプリ」と表示されるので「詳細 → 移動」で進む）。
+4. 「認証情報 → 認証情報を作成 → OAuth クライアント ID」で、種類 **デスクトップアプリ** を作り、JSON をダウンロードする。
+5. ダウンロードした JSON を `%USERPROFILE%\.claude\shorts-studio\client_secret.json`（macOS/Linux: `~/.claude/shorts-studio/client_secret.json`）という名前で置く。**このファイルは共有DBや GitHub に置かないこと。**
+
+### 2. ライブラリのインストールと認証
+
+```
+python -m pip install --user google-api-python-client google-auth-oauthlib
+python <プラグインのフォルダ>/scripts/yt_analytics.py auth
+```
+
+ブラウザが開くので、チャンネルを管理している Google アカウントでログインして許可します。トークンは `~/.claude/shorts-studio/youtube_token.json` に保存されます。
+
+### 3. 使い方
+
+`/shorts-studio:analytics 直近7日` のように実行すると、Claude がスクリプトで取得 → 生データを `_自動取得/` に保存 → 分析を `02_アナリティクス/<自分>/` に保存します。スクリプト単体でも動きます:
+
+```
+python <プラグインのフォルダ>/scripts/yt_analytics.py fetch --days 7
+```
+
+- 取得できる指標: 視聴回数、維持率（平均視聴率）、平均視聴時間、高評価・高評価率、コメント、共有、登録者の増減、累計視聴回数など
+- 取得できない指標: 視聴継続率（スワイプされずに視聴された割合）。必要なら YouTube Studio の CSV で補う
+- 直近 2〜3 日分は YouTube 側で集計が確定しておらず、後から数値が増えることがあります
+- Shorts の判定は尺 180 秒以下。長尺動画も含めるときは `--all-videos`
+
 ## 個人設定
 
 `~/.claude/shorts-studio/config.json`（Windows: `%USERPROFILE%\.claude\shorts-studio\config.json`）に保存されます。共有DBには書き込まれません。`/sync` のキャッシュは同じフォルダの `cache/` に置かれます。
@@ -85,6 +123,7 @@ shorts-studio/
 └── plugins/shorts-studio/
     ├── .claude-plugin/plugin.json
     ├── commands/   studio-setup, sync, report, analytics, trend, idea, check, weekly, policy
+    ├── scripts/    yt_analytics.py（YouTube API から取得）
     └── skills/studio-rules/
         ├── SKILL.md
         └── references/  drive-structure.md, evidence-rules.md, templates.md

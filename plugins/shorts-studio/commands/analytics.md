@@ -9,10 +9,19 @@ argument-hint: "[期間（例: 直近7日）・動画ID・YouTube Studio のCSV/
 
 入力: $ARGUMENTS
 
-## データ源
-- ユーザーが渡した YouTube Studio のエクスポート（CSV）・スクリーンショット・貼り付けた数値
-- 共有DBの `01_動画報告/<member_id>/` の自分の報告
-- （YouTube の API には接続しない。データが無い指標は「不明」とする）
+## データ源（上から順に優先）
+
+1. **YouTube API からの自動取得**（チャンネルの管理者の PC でのみ使える）
+   - `~/.claude/shorts-studio/youtube_token.json` がある場合、このプラグインの `scripts/yt_analytics.py`（このコマンドファイルの 1 つ上の階層にある `scripts/`）を実行する:
+     `python <プラグインのパス>/scripts/yt_analytics.py fetch --days <N>`（期間指定は `--start YYYY-MM-DD --end YYYY-MM-DD`、JSON が欲しければ `--format json`）
+   - 取得結果（Markdown）は、分析とは別に **生データとして** `02_アナリティクス/_自動取得/` に `取得_<YYYYMMDD>_<member_id>_<期間>` で保存する（ヘッダーの `ss_type: analytics`、`status: final`、`period` を必ず書く）。他のメンバーはこのファイルを読んで分析する。
+   - スクリプトがエラーを出したら内容をそのまま伝え、案内に従う（未認証なら `auth`、API 未有効化なら Google Cloud での有効化）。黙って手入力のデータに切り替えない。
+2. **共有DBの自動取得データ**: 自分の PC にトークンが無いメンバーは、`02_アナリティクス/_自動取得/` の最新ファイル（対象期間を含むもの）を読む。
+3. ユーザーが渡した YouTube Studio のエクスポート（CSV）・スクリーンショット・貼り付けた数値
+4. 共有DBの `01_動画報告/` の報告
+
+- どのデータ源を使ったかを分析ファイルの【事実】の出典に必ず書く（例: 「YouTube Analytics API、2026-11-20〜26、取得 2026-11-27」）。
+- 視聴継続率（スワイプされずに視聴された割合）は API で取れないので、CSV やスクショで補えない限り「不明」とする。データが無い指標は推測で埋めない。
 
 ## 手順
 
