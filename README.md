@@ -41,14 +41,14 @@
 git init
 git add .
 git commit -m "Shorts Studio plugin v1.0.0"
-git remote add origin https://github.com/<あなたのアカウント>/shorts-studio.git
+git remote add origin https://github.com/pizzayororayjr-coder/shorts-studio.git
 git push -u origin main
 ```
 
 ### 各メンバー（Claude Code 内で実行）
 
 ```
-/plugin marketplace add <あなたのアカウント>/shorts-studio
+/plugin marketplace add pizzayororayjr-coder/shorts-studio
 /plugin install shorts-studio@shorts-studio-marketplace
 ```
 

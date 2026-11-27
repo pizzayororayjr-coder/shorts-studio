@@ -11,7 +11,8 @@ YouTube Shorts を複数人で共同制作するための Claude Code プラグ�
 ## インストール
 
 ```
-/plugin install shorts-studio --marketplace <owner>/<repo>
+/plugin marketplace add pizzayororayjr-coder/shorts-studio
+/plugin install shorts-studio@shorts-studio-marketplace
 ```
 
 ## コマンド
