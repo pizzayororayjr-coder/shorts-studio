@@ -1,0 +1,20 @@
+{
+  "name": "shorts-studio-marketplace",
+  "owner": {
+    "name": "Shorts Studio Team"
+  },
+  "metadata": {
+    "description": "YouTube Shorts を複数人で共同制作するための Claude Code プラグイン配布用マーケットプレイス",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "shorts-studio",
+      "source": "./plugins/shorts-studio",
+      "description": "Google Drive の共有フォルダを共通知識DBとして、YouTube Shorts の報告・分析・企画・統一性チェック・週報をチームで回すプラグイン",
+      "version": "1.0.0",
+      "category": "productivity",
+      "keywords": ["youtube", "shorts", "team", "google-drive", "analytics", "content"]
+    }
+  ]
+}
